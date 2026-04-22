@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hegi & Orang Wedding</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sacramento&family=Work+Sans:wght@100;400;600;700&display=swap" rel="stylesheet">
+
+
+
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    
+    <section id="hero" class="hero w-100 h-100 p-3 mx-auto text-center d-flex justify-content-center align-items-center text-white">
+    <main>
+        <h4>kepada Bapak/Ibu/Saudara/i, </h4>
+        <h1>Muhammad Hegi Adlani & Orang</h1>
+        <p> Akan melangsungkan resepsi pernikahan dalam:</p>
+        <div class="d-flex justify-content-center gap-3 mt-3">
+        <div class="time-section">
+          <div id="hari" class="value">00</div>
+          <div class="time-label">hari</div>
+        </div>
+
+        <div class="time-section">
+          <div id="jam" class="value">00</div>
+          <div class="time-label">jam</div>
+        </div>
+
+        <div class="time-section">
+          <div id="menit" class="value">00</div>
+          <div class="time-label">menit</div>
+        </div>
+
+        <div class="time-section">
+          <div id="detik" class="value">00</div>
+          <div class="time-label">detik</div>
+        </div>
+        </div>
+
+
+        <script>
+          let weddingDate=new Date(2026, 4, 20, 10, 10, 0);
+
+          let $hari=document.getElementById('hari');
+          let $jam=document.getElementById('jam');
+          let $menit=document.getElementById('menit');
+          let $detik=document.getElementById('detik');
+
+          setInterval(function() {
+            var now=new Date();
+            var timeLeft=(weddingDate-now)/1000;
+            updateclock(timeLeft);
+          }, 1000);
+
+          function updateclock(remainingTime) {
+
+            let hari=Math.floor(remainingTime/86400);
+            remainingTime-=hari *86400;
+
+            let jam=Math.floor(remainingTime/3600)%24;
+            remainingTime-=jam*3600;
+
+            let menit=Math.floor(remainingTime/60)%60;
+            remainingTime-=menit*60;
+
+            let detik=Math.floor(remainingTime%60);
+
+            $hari.innerHTML=formatTime(hari);
+            $jam.innerHTML=formatTime(jam);
+            $menit.innerHTML=formatTime(menit);
+            $detik.innerHTML=formatTime(detik);
+          }
+
+          function formatTime(number) {
+            return number < 10 ? "0" + number : number;
+          }
+        </script>
+
+      <a href="#undangan" class="btn btn-lg mt-4">Lihat Undangan</a>
+    </main>
+    </section>
+    
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+    
+  </body>
+</html>
